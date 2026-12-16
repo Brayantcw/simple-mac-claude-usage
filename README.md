@@ -7,7 +7,7 @@
 <p align="center">A tiny macOS menu bar app that shows your Claude plan usage next to your Wi‑Fi icon.</p>
 
 <p align="center">
-  <img src="docs/screenshot.png" width="420" alt="The menu bar dropdown showing session and weekly limits and Claude Code token counts">
+  <img src="docs/screenshot.png" width="600" alt="The menu bar dropdown showing session and weekly limits and Claude Code token counts">
 </p>
 
 The menu bar shows how much of your current 5‑hour session you've used (for example `✦ 5%`). Click it to see:
@@ -53,6 +53,10 @@ The first time it runs, macOS may ask to let it read the `Claude Code-credential
 ## Icon
 
 The icon is drawn in code. To change it, edit `scripts/make-icon.swift` and run `swift scripts/make-icon.swift`. This rewrites `Resources/AppIcon.icns` and `docs/icon.png`.
+
+## Screenshot
+
+The README image is made from a raw ⌘⇧4 screenshot of the open dropdown: `swift scripts/make-screenshot.swift <raw.png> docs/screenshot.png`.
 
 ## Uninstall
 
