@@ -194,8 +194,12 @@ func fmt(_ n: Int) -> String {
     }
 }
 
+// "claude-opus-5-5" -> "Opus 5.5", "claude-sonnet-4-5-20250929" -> "Sonnet 4.5"
 func shortModel(_ m: String) -> String {
-    m.replacingOccurrences(of: "claude-", with: "").replacingOccurrences(of: "-", with: " ").capitalized
+    let parts = m.replacingOccurrences(of: "claude-", with: "").split(separator: "-").map(String.init)
+    let words = parts.filter { Int($0) == nil }.map { $0.capitalized }
+    let version = parts.filter { Int($0) != nil && $0.count < 8 }.joined(separator: ".")
+    return (words + (version.isEmpty ? [] : [version])).joined(separator: " ")
 }
 
 func barColor(_ p: Double) -> Color { p >= 90 ? .red : p >= 70 ? .orange : .accentColor }

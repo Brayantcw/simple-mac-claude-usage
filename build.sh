@@ -5,7 +5,8 @@ cd "$(dirname "$0")"
 
 APP="build/ClaudeUsageBar.app"
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp Resources/AppIcon.icns "$APP/Contents/Resources/"
 
 swiftc -O -parse-as-library -target arm64-apple-macos14.0 \
   Sources/main.swift -o "$APP/Contents/MacOS/ClaudeUsageBar"
@@ -21,6 +22,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>LSUIElement</key><true/>
 </dict>
 </plist>

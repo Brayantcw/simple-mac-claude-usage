@@ -1,6 +1,14 @@
-# Simple Mac Claude Usage
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="App icon">
+</p>
 
-A tiny macOS menu bar app that shows your Claude plan usage next to your Wi‑Fi icon.
+<h1 align="center">Simple Mac Claude Usage</h1>
+
+<p align="center">A tiny macOS menu bar app that shows your Claude plan usage next to your Wi‑Fi icon.</p>
+
+<p align="center">
+  <img src="docs/screenshot.png" width="420" alt="The menu bar dropdown showing session and weekly limits and Claude Code token counts">
+</p>
 
 The menu bar shows how much of your current 5‑hour session you've used (for example `✦ 5%`). Click it to see:
 
@@ -41,6 +49,10 @@ The first time it runs, macOS may ask to let it read the `Claude Code-credential
 - The app doesn't refresh your login token. When it expires, open Claude Code once and the app will work again.
 - Token counts only cover Claude Code on this Mac, not chats on claude.ai. The plan-limit percentages include everything.
 - This is an unofficial community project and isn't affiliated with Anthropic.
+
+## Icon
+
+The icon is drawn in code. To change it, edit `scripts/make-icon.swift` and run `swift scripts/make-icon.swift`. This rewrites `Resources/AppIcon.icns` and `docs/icon.png`.
 
 ## Uninstall
 
